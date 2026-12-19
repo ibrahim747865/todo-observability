@@ -63,3 +63,20 @@ The Grafana dashboard "Todo App - Student 20222022702" is loaded automatically.
 - `Dockerfile`, `docker-compose.yml`: packaging and local stack
 - `prometheus.yml`: scrape configuration
 - `grafana/`: data source and dashboard provisioning
+
+## Logging with Grafana Loki (bonus)
+
+Container logs are collected by Grafana Alloy (it reads the Docker socket) and stored in Loki.
+Open Grafana, then Explore, then choose the data source Loki.
+
+Search for a word:
+
+    {container="todo-app"} |= "boom"
+
+Filter by log level:
+
+    {container="todo-app"} | json | level="ERROR"
+
+Loki readiness check: http://localhost:3100/ready
+
+Extra files: `loki-config.yaml`, `alloy-config.alloy`.
